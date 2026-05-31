@@ -136,6 +136,8 @@ class AllUsersView(APIView):
 
 
 class ProfileView(APIView):
+    authentication_classes = []
+
     def get_user_from_token(self, request):
         auth_header = request.headers.get("Authorization", "")
         if not auth_header.startswith("Bearer "):
